@@ -8,6 +8,7 @@
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
    source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
+eval "$($(which brew) shellenv)"
 export TERM="xterm-256color" # getting proper colors
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 export MANROFFOPT="-c"
@@ -85,7 +86,7 @@ ENABLE_CORRECTION="true"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-autosuggestions zsh-syntax-highlighting nix-shell nix-zsh-completions direnv zoxide)
+plugins=(git zsh-autosuggestions zsh-syntax-highlighting nix-shell nix-zsh-completions direnv zoxide fzf)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -124,7 +125,7 @@ alias tp="trash-put"
 alias zm="swallow zathura"
 alias zr="swallow zaread"
 alias em="emacsclient -t -a ''"
-alias ls='exa'
+alias ls='eza'
 alias cat='bat --style=plain'
 alias cpfile="xclip -sel c <"
 alias remacs="pkill emacs && emacs --daemon"
@@ -136,11 +137,11 @@ alias arch="distrobox enter arch"
 bindkey -v
 # eval "$(direnv hook zsh)"
 # eval "$(zoxide init zsh)"
-if [ -n "${commands[fzf-share]}" ]; then
-  source "$(fzf-share)/key-bindings.zsh"
-  source "$(fzf-share)/completion.zsh"
-fi
-
+# if [ -n "${commands[fzf-share]}" ]; then
+#   source "$(fzf-share)/key-bindings.zsh"
+#   source "$(fzf-share)/completion.zsh"
+# fi
+#
 
 # use ranger to switch DIRECTORIES AND BIND IT TO CTRL-O
 rangercd() {

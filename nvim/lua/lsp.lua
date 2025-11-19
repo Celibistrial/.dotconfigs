@@ -15,6 +15,9 @@ require("lazy-lsp").setup {
 		"scry",
 		"tailwindcss",
 		"nil_ls",
+		"basedpyright",
+		"pylsp",
+		"pylyzer",
 	},
 	prefer_local = true,
 	default_config = {
