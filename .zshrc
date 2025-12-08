@@ -10,6 +10,7 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 eval "$($(which brew) shellenv)"
 export TERM="xterm-256color" # getting proper colors
+export TERM=xterm-kitty
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 export MANROFFOPT="-c"
 # If you come from bash you might have to change your $PATH.
@@ -176,3 +177,4 @@ extract() {
     echo "'$1' is not a valid file!"
   fi
 }
+export EDITOR="nvim" 

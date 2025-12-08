@@ -18,6 +18,7 @@ require("lazy-lsp").setup {
 		"basedpyright",
 		"pylsp",
 		"pylyzer",
+		"jedi_language_server",
 	},
 	prefer_local = true,
 	default_config = {
@@ -93,7 +94,7 @@ require("conform").setup({
 		rust       = { "rustfmt", lsp_format = "fallback" },
 		javascript = { "prettierd", "prettier", stop_after_first = true },
 		nix        = { "alejandra" },
-		c        = { "clang-format", lsp_format = "fallback" },
+		c          = { "clang-format", lsp_format = "fallback" },
 		cpp        = { "clang-format", lsp_format = "fallback" },
 	},
 })

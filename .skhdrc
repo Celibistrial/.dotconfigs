@@ -63,6 +63,7 @@ alt + lshift - 6: yabai -m window --space 6
 alt + lshift - 7: yabai -m window --space 7
 alt + lshift - 8: yabai -m window --space 8
 alt + lshift - 9: yabai -m window --space 9
+alt + lshift - 0: yabai -m window --space 10
 
 # focus specific spaces
 alt - 1 : yabai -m space --focus 1
@@ -74,8 +75,9 @@ alt - 6 : yabai -m space --focus 6
 alt - 7 : yabai -m space --focus 7
 alt - 8 : yabai -m space --focus 8
 alt - 9 : yabai -m space --focus 9
+alt - 0 : yabai -m space --focus 10
 
 
-#cmd + shift - tab : yabai -m window --space scratchpad
-#cmd - tab : ~/.local/bin/yabai-scratch-toggle.sh
+#alt + shift - tab : yabai -m window --space scratchpad
+#alt - tab : ~/.local/bin/yabai-scratch-toggle.sh
 
