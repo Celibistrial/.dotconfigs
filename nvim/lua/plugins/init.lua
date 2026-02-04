@@ -17,6 +17,7 @@ return {
 	require('plugins.telescope-file-browser'),
 	require('plugins.blink-cmp'),
 	require('plugins.nvim-web-devicons'),
+	require('plugins.copilot_plugin'),
 	{
 		"kylechui/nvim-surround",
 		version = "^3.0.0", -- Use for stability; omit to use `main` branch for the latest features
@@ -31,5 +32,14 @@ return {
 	{
 		"nvzone/minty",
 		cmd = { "Shades", "Huefy" },
+	},
+	{
+		'goerz/jupytext.nvim',
+		version = '0.2.0',
+		opts = {}, -- see Options
+	},
+	{
+		"giuxtaposition/blink-cmp-copilot",
 	}
+
 }

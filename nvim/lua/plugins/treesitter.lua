@@ -9,10 +9,10 @@ return {
 			sync_install = false,
 			highlight = {
 				enable = true, -- globally enable highlight
-				disable = function(lang, buf)
-					-- disable for everything except tsx
-					return lang ~= "tsx"
-				end,
+				-- disable = function(lang, buf)
+				-- 	-- disable for everything except tsx
+				-- 	return lang ~= "tsx"
+				-- end,
 			},
 			indent = { enable = false },
 		})
