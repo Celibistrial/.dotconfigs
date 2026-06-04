@@ -22,7 +22,8 @@ yabai -m rule --add app="^Photo Booth$" manage=off
 yabai -m rule --add app="^Karabiner-Elements$" manage=off
 yabai -m rule --add app="^Karabiner-EventViewer$" manage=off
 yabai -m rule --add app="^Stats$" manage=off
-#yabai -m rule --add app="^Finder$" manage=off
+yabai -m rule --add app="^Finder$" manage=off
+yabai -m rule --add title="ParticleSim" manage=off
 yabai -m rule --add app="^WhatPulse$" manage=off
 yabai -m rule --add app="^Disk Utility$" manage=off
 yabai -m rule --add app="^System Information$" manage=off
@@ -31,19 +32,19 @@ yabai -m rule --add app="^CrossOver$" manage=off
 yabai -m rule --add app="Fantastical" manage=off
 yabai -m rule --add app="Calendar" manage=off
 yabai -m rule --add app="Bitwarden" manage=off
-yabai -m rule --add app="^Spotify$" manage=off
+# yabai -m rule --add app="^Spotify$" manage=off
 yabai -m rule --add app="^Logi Options$" manage=off
 yabai -m rule --add app="^Mail$" manage=off
 # yabai -m rule --add app="^LinearMouse$" manage=off
 # yabai -m rule --add app="^DropPoint$" manage=off
 yabai -m rule --add app="^FaceTime$" manage=off
-yabai -m rule --add app="WhatsApp" manage=off
+# yabai -m rule --add app="WhatsApp" manage=off
 #yabai -m rule --add label="WhatsApp" app="WhatsApp" manage=off
 #yabai -m rule --add app="^coconutBattery$" manage=off
 
 ## Some random global settings
-# yabai -m config focus_follows_mouse     autoraise
-yabai -m config focus_follows_mouse     autofocus
+yabai -m config focus_follows_mouse     autoraise
+# yabai -m config focus_follows_mouse     autofocus
 # yabai -m config focus_follows_mouse     on
 # New window spawns to the right if vertical split, or bottom if horizontal split
 yabai -m config window_placement second_child
@@ -59,7 +60,7 @@ yabai -m config window_gap 12
 yabai -m config auto_balance off
 #yabai -m config split_ratio 0.50
 # # set mouse interaction modifier key (default: fn)
-yabai -m config mouse_modifier alt
+# yabai -m config mouse_modifier alt
 # set modifier + right-click drag to resize window (default: resize)
 yabai -m config mouse_action2 resize
 # set modifier + left-click drag to resize window (default: move)
@@ -79,10 +80,10 @@ yabai -m config mouse_action1 move
 yabai -m config window_gap 10
 
 # signals
-# yabai -m signal --add event=window_destroyed action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
+yabai -m signal --add event=window_destroyed action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
 # yabai -m signal --add event=space_changed action="yabai -m window --focus $(yabai -m query --windows --window | jq ".id")"
-yabai -m signal --add event=application_terminated action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
-
+# yabai -m signal --add event=application_terminated action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
+#
 
 ## If I close the active window, focus on any other visible window.
 yabai -m signal --add event=window_destroyed action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
@@ -90,14 +91,30 @@ yabai -m signal --add event=application_terminated action="yabai -m query --wind
 borders active_color=0xffb4befe inactive_color=0xff313244 width=3.0 whitelist="kitty"
 echo "yabai configuration loaded.."
 
-yabai -m rule --add label="scratchpad-windows" \
-    space="scratchpad" \
-    sticky=on \
-    float=off \
-    border=off \
-    layer=above
+# yabai -m rule --add label="scratchpad-windows" \
+#     space="scratchpad" \
+#     sticky=on \
+#     float=off \
+#     border=off \
+#     layer=above
+#
+# yabai -m signal --add app='^Ghostty$' event=window_created action='yabai -m space --focus next; sleep 0.01; yabai -m space --focus prev'
+# yabai -m signal --add app='^Ghostty$' event=window_destroyed action='yabai -m space --focus next; sleep 0.01; yabai -m space --focus prev'
+# yabai -m signal --add app='^Finder$' event=window_created action='yabai -m space --focus next; sleep 0.01; yabai -m space --focus prev'
+# yabai -m signal --add app='^Finder$' event=window_destroyed action='yabai -m space --focus next; sleep 0.01; yabai -m space --focus prev'
+#
 
-yabai -m signal --add app='^Ghostty$' event=window_created action='yabai -m space --focus next; sleep 0.01; yabai -m space --focus prev'
-yabai -m signal --add app='^Ghostty$' event=window_destroyed action='yabai -m space --focus next; sleep 0.01; yabai -m space --focus prev'
-yabai -m signal --add app='^Finder$' event=window_created action='yabai -m space --focus next; sleep 0.01; yabai -m space --focus prev'
-yabai -m signal --add app='^Finder$' event=window_destroyed action='yabai -m space --focus next; sleep 0.01; yabai -m space --focus prev'
+
+# yabai -m signal --add event=window_destroyed \
+#   action="${functions[focus_under_cursor]}"
+# yabai -m signal --add event=window_minimized \
+#   action="${functions[focus_under_cursor]}"
+# yabai -m signal --add event=application_hidden \
+#   action="${functions[focus_under_cursor]}"
+#
+# function focus_under_cursor {
+#   if yabai -m query --windows --space |
+#       jq -er 'map(select(.focused == 1)) | length == 0' >/dev/null; then
+#     yabai -m window --focus mouse 2>/dev/null || true
+#   fi
+# }

@@ -1,4 +1,2 @@
-require("settings")
+require("core.settings")
 require("plugins-setup")
-require("telescope-config")
-require("lsp")

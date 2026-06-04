@@ -10,9 +10,10 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 eval "$($(which brew) shellenv)"
 export TERM="xterm-256color" # getting proper colors
-export TERM=xterm-kitty
+# export TERM=xterm-kitty
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 export MANROFFOPT="-c"
+export HOMEBREW_NO_ENV_HINTS=1
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
@@ -121,6 +122,10 @@ GITSTATUS_LOG_LEVEL=DEBUG
 #source ~/.powerlevel10k/powerlevel10k.zsh-theme
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+alias gcc="gcc"
+alias g++="g++"
+alias cc="cc"
+alias c++="c++"
 alias icat="kitty +kitten icat"
 alias tp="trash-put"
 alias zm="swallow zathura"
@@ -178,3 +183,8 @@ extract() {
   fi
 }
 export EDITOR="nvim" 
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/gauravc/.docker/completions $fpath)
+autoload -Uz compinit
+compinit
+# End of Docker CLI completions
