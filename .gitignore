@@ -4,3 +4,24 @@
 .oh-my-zsh/log/
 *.swp
 .oh-my-zsh/.DS_Store
+.DS_Store
+
+# Claude Code: machine-local / runtime state — never commit.
+# We intentionally track only CLAUDE.md, settings.json, commands/, hooks/.
+.claude/settings.local.json
+.claude/sessions/
+.claude/projects/
+.claude/transcripts/
+.claude/history.jsonl
+.claude/cache/
+.claude/telemetry/
+.claude/*-cache.json
+.claude/*-cache/
+.claude/backups/
+.claude/plans/
+.claude/tasks/
+.claude/file-history/
+.claude/shell-snapshots/
+.claude/session-env/
+.claude/plugins/
+.claude/settings.json.bak
