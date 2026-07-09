@@ -86,8 +86,10 @@ yabai -m signal --add event=window_destroyed action="yabai -m query --windows --
 #
 
 ## If I close the active window, focus on any other visible window.
-yabai -m signal --add event=window_destroyed action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
-yabai -m signal --add event=application_terminated action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
+#yabai -m signal --add event=window_destroyed action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
+#yabai -m signal --add event=application_terminated action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
+yabai -m signal --add event=window_destroyed       action="~/.config/yabai/focus-fallback.sh"
+yabai -m signal --add event=application_terminated  action="~/.config/yabai/focus-fallback.sh"
 borders active_color=0xffb4befe inactive_color=0xff313244 width=3.0 whitelist="kitty"
 echo "yabai configuration loaded.."
 

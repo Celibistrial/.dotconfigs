@@ -1,37 +1,33 @@
 require("mason").setup()
+
+-- blink.cmp provides extended LSP capabilities; wire them into every server
+local capabilities = require("blink.cmp").get_lsp_capabilities()
+
 require("mason-lspconfig").setup({
 	ensure_installed = { "lua_ls" },
 	handlers = {
+		-- default handler: applies to all servers without a named override
 		function(server_name)
 			require("lspconfig")[server_name].setup({
-				on_attach = function(client, bufnr)
-					local bufmap = function(mode, lhs, rhs)
-						vim.keymap.set(mode, lhs, rhs, { buffer = bufnr })
-					end
-
-					bufmap("n", "K", vim.lsp.buf.hover)
-					bufmap("n", "gd", vim.lsp.buf.definition)
-					bufmap("n", "gD", vim.lsp.buf.declaration)
-					bufmap("n", "gi", vim.lsp.buf.implementation)
-					bufmap("n", "go", vim.lsp.buf.type_definition)
-					bufmap("n", "gr", vim.lsp.buf.references)
-					bufmap("n", "gs", vim.lsp.buf.signature_help)
-					bufmap("n", "cr", vim.lsp.buf.rename)
-					bufmap("n", "ca", vim.lsp.buf.code_action)
-					bufmap("n", "cl", vim.diagnostic.open_float)
-					bufmap("n", "[d", vim.diagnostic.goto_prev)
-					bufmap("n", "]d", vim.diagnostic.goto_next)
-				end,
+				capabilities = capabilities,
+			})
+		end,
+		["lua_ls"] = function()
+			require("lspconfig").lua_ls.setup({
+				capabilities = capabilities,
 				settings = {
 					Lua = {
-						diagnostics = {
-							globals = { "vim" },
-						},
+						diagnostics = { globals = { "vim" } },
 					},
+				},
+			})
+		end,
+		["nixd"] = function()
+			require("lspconfig").nixd.setup({
+				capabilities = capabilities,
+				settings = {
 					nixd = {
-						formatting = {
-							command = { "alejandra" },
-						},
+						formatting = { command = { "alejandra" } },
 					},
 				},
 			})
@@ -39,33 +35,34 @@ require("mason-lspconfig").setup({
 	},
 })
 
-vim.api.nvim_set_keymap("n", "<CR>", "<CR><Cmd>cclose<CR>", { noremap = false, silent = true })
-vim.api.nvim_set_keymap("n", "<ESC>", "<Cmd>cclose<CR>", { noremap = false, silent = true })
-
-vim.api.nvim_create_autocmd("LspAttach", {
-	callback = function()
-		local bufmap = function(mode, lhs, rhs)
-			vim.keymap.set(mode, lhs, rhs, { buffer = true })
-		end
-
-		bufmap("n", "K", vim.lsp.buf.hover)
-		bufmap("n", "gd", vim.lsp.buf.definition)
-		bufmap("n", "gD", vim.lsp.buf.declaration)
-		bufmap("n", "gi", vim.lsp.buf.implementation)
-		bufmap("n", "go", vim.lsp.buf.type_definition)
-		bufmap("n", "gr", vim.lsp.buf.references)
-		bufmap("n", "gs", vim.lsp.buf.signature_help)
-		bufmap("n", "cr", vim.lsp.buf.rename)
-		bufmap("n", "ca", vim.lsp.buf.code_action)
-		bufmap("n", "cl", vim.diagnostic.open_float)
-		bufmap("n", "[d", vim.diagnostic.goto_prev)
-		bufmap("n", "]d", vim.diagnostic.goto_next)
+-- close-on-Enter/Esc scoped to the quickfix window only (was a risky global <CR> remap)
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "qf",
+	callback = function(ev)
+		vim.keymap.set("n", "<CR>", "<CR><Cmd>cclose<CR>", { buffer = ev.buf, silent = true })
+		vim.keymap.set("n", "<ESC>", "<Cmd>cclose<CR>", { buffer = ev.buf, silent = true })
 	end,
 })
 
-vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "rounded" })
-vim.lsp.handlers["textDocument/signatureHelp"] =
-    vim.lsp.with(vim.lsp.handlers.signature_help, { border = "rounded" })
+-- LSP buffer-local keymaps. 0.11 provides natives (K, grn, gra, grr, gri, grt, [d, ]d);
+-- only bind value-adds not covered by defaults.
+vim.api.nvim_create_autocmd("LspAttach", {
+	callback = function(ev)
+		local bufmap = function(mode, lhs, rhs)
+			vim.keymap.set(mode, lhs, rhs, { buffer = ev.buf })
+		end
+
+		bufmap("n", "gd", vim.lsp.buf.definition) -- no native default
+		bufmap("n", "gD", vim.lsp.buf.declaration) -- no native default
+		bufmap("n", "cl", vim.diagnostic.open_float)
+		bufmap("n", "cr", vim.lsp.buf.rename) -- rename (also native grn)
+		bufmap("n", "ca", vim.lsp.buf.code_action) -- code action (also native gra)
+		bufmap("n", "gi", vim.lsp.buf.implementation) -- (also native gri)
+		bufmap("n", "go", vim.lsp.buf.type_definition) -- (also native grt)
+		bufmap("n", "gr", vim.lsp.buf.references) -- (also native grr); shadows gr-family
+		bufmap("n", "gs", vim.lsp.buf.signature_help) -- (native is insert <C-S>)
+	end,
+})
 
 vim.opt.signcolumn = "yes"
 vim.diagnostic.config({

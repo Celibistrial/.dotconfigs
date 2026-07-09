@@ -67,5 +67,6 @@
   },
   "effortLevel": "high",
   "skipWorkflowUsageWarning": true,
-  "gitAttribution": false
+  "gitAttribution": false,
+  "agentPushNotifEnabled": true
 }

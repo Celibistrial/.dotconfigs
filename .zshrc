@@ -188,3 +188,8 @@ fpath=(/Users/gauravc/.docker/completions $fpath)
 autoload -Uz compinit
 compinit
 # End of Docker CLI completions
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/gauravc/.lmstudio/bin"
+# End of LM Studio CLI section
+

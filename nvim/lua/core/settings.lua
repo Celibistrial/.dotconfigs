@@ -1,11 +1,16 @@
 local opt = vim.opt
 vim.g.mapleader = " "
 
+-- disable netrw early (nvim-tree is lazy-loaded; must be set before any dir buffer)
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
 opt.cursorline = true
 opt.number = true
 opt.relativenumber = false
 opt.termguicolors = true
 opt.conceallevel = 1
+opt.winborder = "none" -- 0.11: global float border (replaces deprecated handler overrides)
 
 vim.keymap.set("n", "<C-Tab>", ":tabnext<CR>")
 vim.keymap.set("n", "<C-S-Tab>", ":tabprevious<CR>")

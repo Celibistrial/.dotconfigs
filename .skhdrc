@@ -40,6 +40,7 @@ hyper - y: yabai -m space --mirror y-axis
 alt - g: \
     yabai -m window --toggle float; \
     yabai -m window --toggle border
+alt + shift - g : yabai -m window --toggle sticky
 
 # Make window native fullscreen
 alt - f: yabai -m window --toggle zoom-fullscreen

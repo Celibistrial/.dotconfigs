@@ -10,6 +10,7 @@ return {
 	},
 	{
 		"echasnovski/mini.hipatterns",
+		event = { "BufReadPost", "BufNewFile" },
 		config = function()
 			require("configs.mini-hipatterns")
 		end,
@@ -27,13 +28,26 @@ return {
 			require("configs.alpha")
 		end,
 	},
+	{
+		"MeanderingProgrammer/render-markdown.nvim",
+		ft = { "markdown", "codecompanion" },
+		dependencies = {
+			"nvim-treesitter/nvim-treesitter",
+			"nvim-tree/nvim-web-devicons",
+		},
+		config = function()
+			require("configs.render-markdown")
+		end,
+	},
 
 	-- LSP & Autocomplete
 	{
 		"neovim/nvim-lspconfig",
+		event = { "BufReadPre", "BufNewFile" },
 		dependencies = {
 			"williamboman/mason.nvim",
 			"williamboman/mason-lspconfig.nvim",
+			"saghen/blink.cmp",
 		},
 		config = function()
 			require("configs.lspconfig")
@@ -42,28 +56,53 @@ return {
 	{
 		"saghen/blink.cmp",
 		version = "1.*",
+		event = "InsertEnter",
+		dependencies = { "L3MON4D3/LuaSnip" }, -- snippets preset = "luasnip" needs it loaded first
 		config = function()
 			require("configs.blink")
 		end,
 	},
 	{
 		"stevearc/conform.nvim",
+		cmd = "ConformInfo",
+		keys = { "cf" },
 		config = function()
 			require("configs.conform")
 		end,
 	},
 	{
 		"L3MON4D3/LuaSnip",
+		event = "InsertEnter",
 		config = function()
 			require("configs.luasnip")
 		end,
 	},
-	{ "dundalek/lazy-lsp.nvim" },
+	{
+		"olimorris/codecompanion.nvim",
+		cmd = { "CodeCompanion", "CodeCompanionChat", "CodeCompanionActions", "CodeCompanionHistory" },
+		keys = {
+			{ "<leader>aa", "<cmd>CodeCompanionChat Toggle<cr>", mode = { "n", "v" }, desc = "AI chat toggle" },
+			{ "<leader>ai", ":CodeCompanion ", mode = { "n", "v" }, desc = "AI inline edit" },
+			{ "<leader>ap", "<cmd>CodeCompanionActions<cr>", mode = { "n", "v" }, desc = "AI action palette" },
+			{ "ga", "<cmd>CodeCompanionChat Add<cr>", mode = "v", desc = "Add selection to AI chat" },
+			{ "<leader>at", "<cmd>CCThink<cr>", mode = "n", desc = "AI toggle thinking" },
+			{ "<leader>ah", "<cmd>CodeCompanionHistory<cr>", mode = "n", desc = "AI chat history" },
+		},
+		dependencies = {
+			"nvim-lua/plenary.nvim",
+			"nvim-treesitter/nvim-treesitter",
+			"ravitemer/codecompanion-history.nvim", -- auto-save & browse past chats
+		},
+		config = function()
+			require("configs.codecompanion")
+		end,
+	},
 
 	-- Treesitter
 	{
 		"nvim-treesitter/nvim-treesitter",
 		branch = 'master',
+		event = { "BufReadPost", "BufNewFile" },
 		build = ":TSUpdate",
 		config = function()
 			require("configs.treesitter")
@@ -74,6 +113,8 @@ return {
 	{
 		"nvim-telescope/telescope.nvim",
 		branch = 'master',
+		cmd = "Telescope",
+		keys = { "<leader><leader>", "<leader>fg", "<leader>fB", "<leader>fb", "<leader>fh" },
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			"nvim-telescope/telescope-file-browser.nvim",
@@ -87,18 +128,27 @@ return {
 	-- Git
 	{
 		"fredeeb/tardis.nvim",
+		cmd = "Tardis",
 		dependencies = { "nvim-lua/plenary.nvim" },
 		config = function()
 			require("configs.tardis")
 		end,
 	},
-	{ "FabijanZulj/blame.nvim" },
+	{
+		"FabijanZulj/blame.nvim",
+		cmd = { "BlameToggle" },
+		keys = { { "<leader>gb", "<cmd>BlameToggle<cr>", desc = "Toggle git blame" } },
+		config = true,
+	},
 	{
 		"NeogitOrg/neogit",
+		cmd = "Neogit",
+		keys = { { "<leader>gg", "<cmd>Neogit<cr>", desc = "Open Neogit" } },
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			"sindrets/diffview.nvim",
 		},
+		config = true,
 	},
 
 	-- Editing Support
@@ -114,6 +164,11 @@ return {
 		config = true,
 	},
 	{ "andymass/vim-matchup" },
+	{
+		"NMAC427/guess-indent.nvim",
+		event = { "BufReadPost", "BufNewFile" },
+		config = true,
+	},
 
 	-- Utilities
 	{ "nvzone/volt",         lazy = true },
@@ -123,44 +178,12 @@ return {
 	},
 	{
 		"nvim-tree/nvim-tree.lua",
+		cmd = { "NvimTreeToggle", "NvimTreeFindFile" },
+		keys = { "<leader>e", "<leader>w" },
 		config = function()
 			require("configs.nvim-tree")
 		end,
 	},
 
 	{ "nvim-tree/nvim-web-devicons", lazy = true },
-	{
-		'abecodes/tabout.nvim',
-		lazy = false,
-		config = function()
-			require('tabout').setup {
-				tabkey = '<Tab>', -- key to trigger tabout, set to an empty string to disable
-				backwards_tabkey = '<S-Tab>', -- key to trigger backwards tabout, set to an empty string to disable
-				act_as_tab = true, -- shift content if tab out is not possible
-				act_as_shift_tab = false, -- reverse shift content if tab out is not possible (if your keyboard/terminal supports <S-Tab>)
-				default_tab = '<C-t>', -- shift default action (only at the beginning of a line, otherwise <TAB> is used)
-				default_shift_tab = '<C-d>', -- reverse shift default action,
-				enable_backwards = true, -- well ...
-				completion = false, -- if the tabkey is used in a completion pum
-				tabouts = {
-					{ open = "'", close = "'" },
-					{ open = '"', close = '"' },
-					{ open = '`', close = '`' },
-					{ open = '(', close = ')' },
-					{ open = '[', close = ']' },
-					{ open = '{', close = '}' }
-				},
-				ignore_beginning = true, --[[ if the cursor is at the beginning of a filled element it will rather tab out than shift the content ]]
-				exclude = {} -- tabout will ignore these filetypes
-			}
-		end,
-		dependencies = { -- These are optional
-			"nvim-treesitter/nvim-treesitter",
-			"saghen/blink.cmp",
-		},
-
-		opt = true, -- Set this to true if the plugin is optional
-		event = 'InsertCharPre', -- Set the event to 'InsertCharPre' for better compatibility
-		priority = 1000,
-	},
 }

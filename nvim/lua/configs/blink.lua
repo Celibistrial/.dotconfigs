@@ -1,7 +1,9 @@
 require("blink.cmp").setup({
 	keymap = {
-		preset = "enter",
+		preset = "enter", -- Enter accepts; Tab/S-Tab = snippet jump then literal tab
 	},
+
+	snippets = { preset = "luasnip" }, -- robust expander; native vim.snippet crashed on TextChanged
 
 	appearance = {
 		nerd_font_variant = "mono",
@@ -11,6 +13,7 @@ require("blink.cmp").setup({
 
 	sources = {
 		default = { "lsp", "path", "snippets", "buffer" },
+		min_keyword_length = 2, -- only show completion after 2 typed chars, not 1
 		providers = {},
 	},
 
