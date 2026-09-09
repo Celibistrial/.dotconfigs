@@ -23,3 +23,5 @@ vim.keymap.set("n", "<leader>fb", builtin.current_buffer_fuzzy_find, {
 	desc = "Fuzzy find in current buffer",
 })
 vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
+vim.keymap.set("n", "<leader>fs", builtin.treesitter, { desc = "Telescope treesitter symbols (buffer)" })
+vim.keymap.set("n", "<leader>fS", builtin.lsp_dynamic_workspace_symbols, { desc = "Telescope LSP symbols (workspace)" })

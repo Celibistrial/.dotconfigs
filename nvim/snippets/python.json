@@ -472,5 +472,60 @@
 			"$0"
 		],
 		"description": "ListNode + ll_build/ll_vals/ll_cut/ll_concat/ll_reverse/ll_mid + recipes"
+	},
+	"Probability mod M": {
+		"prefix": "prob",
+		"body": [
+			"# Probability answers as p * q^-1 mod M. CHECK THE STATEMENT: 10**9+7 vs 998244353.",
+			"from fractions import Fraction",
+			"MOD = ${1:10**9 + 7}",
+			"",
+			"dv = lambda a, b: a % MOD * pow(b, -1, MOD) % MOD   # a/b mod MOD  (MOD prime)",
+			"fm = lambda f: dv(f.numerator, f.denominator)       # Fraction -> mod answer",
+			"",
+			"# Derive exactly with Fraction (zero float error), convert once at the end:",
+			"#   ans = Fraction(0)",
+			"#   ans += Fraction(1, 6) * Fraction(5, 6)",
+			"#   print(fm(ans))",
+			"# Fraction is SLOW in loops -- for >10^4 terms work in mod arithmetic directly.",
+			"$0"
+		],
+		"description": "Probability p/q mod M + exact Fraction workflow"
+	},
+	"Expected value DP": {
+		"prefix": "ev",
+		"body": [
+			"# Expected value. Pick the shape:",
+			"#",
+			"# (1) NO CYCLES -- define dp from the END state, iterate backwards.",
+			"#     dp[s] = sum over moves of  p * (cost + dp[next])",
+			"#",
+			"# (2) SELF-LOOP  dp[i] = a + p*dp[i]  ->  dp[i] = a / (1 - p)",
+			"#     i.e. 'stay put with prob p' just divides by (1-p). Never iterate to converge.",
+			"#",
+			"# (3) CYCLES among few states (<= ~300) -> solve the linear system below.",
+			"#     One row per unknown:  dp[i] - sum_j p_ij*dp[j] = cost_i",
+			"#     row = [coef_0, ..., coef_{n-1}, rhs]",
+			"def gauss(a):",
+			"    n = len(a)",
+			"    for c in range(n):",
+			"        p = max(range(c, n), key=lambda r: abs(a[r][c]))",
+			"        a[c], a[p] = a[p], a[c]",
+			"        if abs(a[c][c]) < 1e-12:",
+			"            continue",
+			"        for r in range(n):",
+			"            if r != c:",
+			"                k = a[r][c] / a[c][c]",
+			"                for j in range(c, n + 1):",
+			"                    a[r][j] -= k * a[c][j]",
+			"    return [a[i][n] / a[i][i] for i in range(n)]",
+			"",
+			"# Sanity check it remembers: walk on 0..N absorbing, from k -> E[steps] = k(N-k).",
+			"#",
+			"# Tools: linearity E[X+Y]=E[X]+E[Y] (always); indicators E[count]=sum P(event);",
+			"#        tail sum E[X]=sum_{i>=1} P(X>=i); geometric E[trials]=1/p.",
+			"$0"
+		],
+		"description": "Expected value: DP shapes, self-loop trick, Gaussian elimination"
 	}
 }

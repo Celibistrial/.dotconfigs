@@ -114,7 +114,7 @@ return {
 		"nvim-telescope/telescope.nvim",
 		branch = 'master',
 		cmd = "Telescope",
-		keys = { "<leader><leader>", "<leader>fg", "<leader>fB", "<leader>fb", "<leader>fh" },
+		keys = { "<leader><leader>", "<leader>fg", "<leader>fB", "<leader>fb", "<leader>fh", "<leader>fs", "<leader>fS" },
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			"nvim-telescope/telescope-file-browser.nvim",

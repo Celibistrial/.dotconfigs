@@ -1,3 +1,4 @@
+.zshenv.local
 *.log
 # temp files directories
 .oh-my-zsh/cache/

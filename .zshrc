@@ -189,7 +189,11 @@ autoload -Uz compinit
 compinit
 # End of Docker CLI completions
 
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/gauravc/.lmstudio/bin"
-# End of LM Studio CLI section
+
+# opencode: opt into the native @opencode-ai/llm runtime (skips AI-SDK's per-token
+# transform + Zod validation; correct DeepSeek cache-token accounting).
+# `command` avoids the alias expanding into itself.
+alias opencode='OPENCODE_EXPERIMENTAL_NATIVE_LLM=true command opencode'
+
+[[ -f ~/.zshenv.local ]] && source ~/.zshenv.local
 
