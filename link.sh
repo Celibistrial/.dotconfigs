@@ -17,12 +17,3 @@ ln -s ~/.dotconfigs/deadd ~/.config
 ln -s ~/.dotconfigs/pandoc ~/.pandoc
 ln -s ~/.dotconfigs/kanshi ~/.config/
 ln -s ~/.dotconfigs/hypr ~/.config/
-
-# --- Claude Code ---
-# ~/.claude holds machine-local runtime state (sessions, history, caches), so we
-# do NOT symlink the whole dir — only the portable config files/dirs below.
-mkdir -p ~/.claude
-ln -sfn ~/.dotconfigs/.claude/CLAUDE.md     ~/.claude/CLAUDE.md
-ln -sfn ~/.dotconfigs/.claude/settings.json ~/.claude/settings.json
-ln -sfn ~/.dotconfigs/.claude/commands      ~/.claude/commands
-ln -sfn ~/.dotconfigs/.claude/hooks         ~/.claude/hooks
