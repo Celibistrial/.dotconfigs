@@ -197,3 +197,4 @@ alias opencode='OPENCODE_EXPERIMENTAL_NATIVE_LLM=true command opencode'
 
 [[ -f ~/.zshenv.local ]] && source ~/.zshenv.local
 
+

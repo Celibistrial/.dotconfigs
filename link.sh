@@ -17,3 +17,11 @@ ln -s ~/.dotconfigs/deadd ~/.config
 ln -s ~/.dotconfigs/pandoc ~/.pandoc
 ln -s ~/.dotconfigs/kanshi ~/.config/
 ln -s ~/.dotconfigs/hypr ~/.config/
+
+# pi-coding-agent (safe config only — auth.json/sessions/ stay local in ~/.pi/agent/)
+mkdir -p ~/.pi/agent
+ln -s ~/.dotconfigs/pi-agent/settings.json ~/.pi/agent/settings.json
+ln -s ~/.dotconfigs/pi-agent/goal-evaluator.json ~/.pi/agent/goal-evaluator.json
+ln -s ~/.dotconfigs/pi-agent/agents ~/.pi/agent/agents
+ln -s ~/.dotconfigs/pi-agent/extensions ~/.pi/agent/extensions
+ln -s ~/.dotconfigs/pi-agent/prompts ~/.pi/agent/prompts
